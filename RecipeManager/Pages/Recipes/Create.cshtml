@@ -1,0 +1,134 @@
+@page
+@model RecipeManager.Pages.Recipes.CreateModel
+
+@{
+    ViewData["Title"] = "Добави нова рецепта";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="mb-4">📝 Добави нова рецепта</h1>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @Model.ErrorMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <!-- Title -->
+                <div class="mb-3">
+                    <label asp-for="Recipe.Title" class="form-label">Название на рецептата</label>
+                    <input asp-for="Recipe.Title" class="form-control" placeholder="Например: Шоколадова торта" />
+                    <span asp-validation-for="Recipe.Title" class="text-danger"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label asp-for="Recipe.Description" class="form-label">Кратко описание</label>
+                    <textarea asp-for="Recipe.Description" class="form-control" rows="3" 
+                              placeholder="Кратко описание на рецептата"></textarea>
+                    <span asp-validation-for="Recipe.Description" class="text-danger"></span>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label asp-for="Recipe.CategoryId" class="form-label">Категория</label>
+                    <select asp-for="Recipe.CategoryId" class="form-select" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+                        <option value="">-- Избери категория --</option>
+                    </select>
+                    <span asp-validation-for="Recipe.CategoryId" class="text-danger"></span>
+                </div>
+
+                <!-- Ingredients -->
+                <div class="mb-3">
+                    <label asp-for="Recipe.Ingredients" class="form-label">Съставки (на отделни редове)</label>
+                    <textarea asp-for="Recipe.Ingredients" class="form-control" rows="5" 
+                              placeholder="Съставка 1&#10;Съставка 2&#10;Съставка 3..."></textarea>
+                    <small class="form-text text-muted">Напишете всяка съставка на отделен ред</small>
+                    <span asp-validation-for="Recipe.Ingredients" class="text-danger"></span>
+                </div>
+
+                <!-- Instructions -->
+                <div class="mb-3">
+                    <label asp-for="Recipe.Instructions" class="form-label">Инструкции за приготвяне</label>
+                    <textarea asp-for="Recipe.Instructions" class="form-control" rows="6" 
+                              placeholder="Стъпка 1: ...&#10;Стъпка 2: ...&#10;Стъпка 3: ..."></textarea>
+                    <small class="form-text text-muted">Напишете подробни инструкции за приготвяне</small>
+                    <span asp-validation-for="Recipe.Instructions" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <!-- Preparation Time -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Recipe.PreparationTime" class="form-label">Време за приготвяне (минути)</label>
+                        <input asp-for="Recipe.PreparationTime" type="number" class="form-control" placeholder="30" />
+                        <span asp-validation-for="Recipe.PreparationTime" class="text-danger"></span>
+                    </div>
+
+                    <!-- Servings -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Recipe.Servings" class="form-label">Брой порции</label>
+                        <input asp-for="Recipe.Servings" type="number" class="form-control" placeholder="4" />
+                        <span asp-validation-for="Recipe.Servings" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Difficulty -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Recipe.Difficulty" class="form-label">Ниво на трудност</label>
+                        <select asp-for="Recipe.Difficulty" class="form-select">
+                            <option value="">-- Избери ниво --</option>
+                            <option value="Лесна">Лесна</option>
+                            <option value="Средна">Средна</option>
+                            <option value="Трудна">Трудна</option>
+                        </select>
+                        <span asp-validation-for="Recipe.Difficulty" class="text-danger"></span>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Recipe.AuthorName" class="form-label">Ваше име</label>
+                        <input asp-for="Recipe.AuthorName" class="form-control" placeholder="Вашето име" />
+                        <span asp-validation-for="Recipe.AuthorName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="mb-4">
+                    <label for="ImageFile" class="form-label">Снимка на ястието</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="ImageFile" name="ImageFile" 
+                               accept=".jpg,.jpeg,.png,.webp" />
+                        <span class="input-group-text">Максимум 5MB</span>
+                    </div>
+                    <small class="form-text text-muted d-block mt-2">
+                        Позволени формати: JPG, PNG, WebP. Размер: до 5MB
+                    </small>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="d-flex gap-2 mb-4">
+                    <button type="submit" class="btn btn-success btn-lg flex-grow-1">
+                        ✓ Добави рецепта
+                    </button>
+                    <a asp-page="/Recipes/Index" class="btn btn-secondary btn-lg">
+                        Отмени
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

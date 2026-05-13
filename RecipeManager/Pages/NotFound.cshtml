@@ -1,0 +1,38 @@
+@page "/NotFound"
+@model RecipeManager.Pages.NotFoundModel
+
+@{
+    ViewData["Title"] = "Страница не намерена";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <h1 class="display-1">404</h1>
+            <h2 class="mb-3">Страница не намерена</h2>
+            <p class="lead mb-4 text-muted">
+                Съожаляваме, но страницата които търсите не съществува или е била изтрита.
+            </p>
+
+            <div style="font-size: 80px; margin: 30px 0;">🔍</div>
+
+            <p class="mb-4">
+                Възможни причини:
+                <ul class="list-unstyled text-muted">
+                    <li>✗ Неправилен URL адрес</li>
+                    <li>✗ Рецептата е била изтрита</li>
+                    <li>✗ Невалиден идентификатор</li>
+                </ul>
+            </p>
+
+            <div class="d-grid gap-2">
+                <a asp-page="/Index" class="btn btn-primary btn-lg">
+                    ← Назад на начало
+                </a>
+                <a asp-page="/Recipes/Index" class="btn btn-secondary btn-lg">
+                    📖 Преглед на рецепти
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

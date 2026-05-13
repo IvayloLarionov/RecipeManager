@@ -1,0 +1,197 @@
+@page
+@model RecipeManager.Pages.Recipes.IndexModel
+
+@{
+    ViewData["Title"] = "Всички рецепти";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-4">🍳 Всички рецепти</h1>
+            <p class="text-muted">Открийте приготвени рецепти от нашата колекция</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-page="/Recipes/Create" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Добави нова рецепта
+            </a>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <!-- Search -->
+                <div class="col-md-4">
+                    <label for="SearchQuery" class="form-label">Търсене</label>
+                    <input type="text" class="form-control" id="SearchQuery" name="SearchQuery" 
+                           placeholder="Търси по име, съставка..." value="@Model.SearchQuery">
+                </div>
+
+                <!-- Category Filter -->
+                <div class="col-md-3">
+                    <label for="CategoryFilter" class="form-label">Категория</label>
+                    <select class="form-select" id="CategoryFilter" name="CategoryFilter">
+                        <option value="">Всички категории</option>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id" selected="@(Model.CategoryFilter == category.Id)">
+                                @category.Name
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Difficulty Filter -->
+                <div class="col-md-2">
+                    <label for="DifficultyFilter" class="form-label">Трудност</label>
+                    <select class="form-select" id="DifficultyFilter" name="DifficultyFilter">
+                        <option value="">Всички нива</option>
+                        <option value="Лесна" selected="@(Model.DifficultyFilter == "Лесна")">Лесна</option>
+                        <option value="Средна" selected="@(Model.DifficultyFilter == "Средна")">Средна</option>
+                        <option value="Трудна" selected="@(Model.DifficultyFilter == "Трудна")">Трудна</option>
+                    </select>
+                </div>
+
+                <!-- Sort -->
+                <div class="col-md-3">
+                    <label for="SortBy" class="form-label">Сортиране</label>
+                    <select class="form-select" id="SortBy" name="SortBy">
+                        <option value="newest" selected="@(Model.SortBy == "newest")">Най-нови първо</option>
+                        <option value="oldest" selected="@(Model.SortBy == "oldest")">Най-стари първо</option>
+                        <option value="alphabetical" selected="@(Model.SortBy == "alphabetical")">По азбучен ред</option>
+                        <option value="time" selected="@(Model.SortBy == "time")">По време</option>
+                        <option value="difficulty" selected="@(Model.SortBy == "difficulty")">По трудност</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">🔍 Търси</button>
+                    <a asp-page="/Recipes/Index" class="btn btn-secondary">Изчисти</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Counter -->
+    <div class="mb-3">
+        <p class="text-muted">
+            Намерени рецепти: <strong>@Model.TotalRecipes</strong>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+            {
+                <span>за "<strong>@Model.SearchQuery</strong>"</span>
+            }
+        </p>
+    </div>
+
+    <!-- Recipes Grid -->
+    @if (Model.Recipes.Any())
+    {
+        <div class="row">
+            @foreach (var recipe in Model.Recipes)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0 recipe-card">
+                        <img src="@recipe.ImagePath" class="card-img-top recipe-image" 
+                             alt="@recipe.Title" style="height: 250px; object-fit: cover;">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@recipe.Title</h5>
+                            <p class="card-text text-muted">@recipe.Description</p>
+
+                            <div class="mb-3">
+                                <span class="badge bg-info">@recipe.Category?.Name</span>
+                                <span class="badge bg-warning text-dark">@recipe.Difficulty</span>
+                            </div>
+
+                            <div class="recipe-info mb-3">
+                                <small class="d-block text-muted">⏱️ @recipe.PreparationTime мин | 🍽️ @recipe.Servings порции</small>
+                                <small class="d-block text-muted">👨‍🍳 @recipe.AuthorName | 📅 @recipe.CreatedAt.ToString("dd.MM.yyyy")</small>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light border-0">
+                            <a asp-page="/Recipes/Details" asp-route-id="@recipe.Id" 
+                               class="btn btn-primary btn-sm w-100">
+                                Детайли →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Pagination" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    @if (Model.PageNumber > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-page="/Recipes/Index" 
+                               asp-route-pageNumber="1" asp-route-SearchQuery="@Model.SearchQuery"
+                               asp-route-CategoryFilter="@Model.CategoryFilter" asp-route-DifficultyFilter="@Model.DifficultyFilter"
+                               asp-route-SortBy="@Model.SortBy">Първа</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" asp-page="/Recipes/Index" 
+                               asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-SearchQuery="@Model.SearchQuery"
+                               asp-route-CategoryFilter="@Model.CategoryFilter" asp-route-DifficultyFilter="@Model.DifficultyFilter"
+                               asp-route-SortBy="@Model.SortBy">Предишна</a>
+                        </li>
+                    }
+
+                    @for (int i = Math.Max(1, Model.PageNumber - 2); i <= Math.Min(Model.TotalPages, Model.PageNumber + 2); i++)
+                    {
+                        <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                            <a class="page-link" asp-page="/Recipes/Index" asp-route-pageNumber="@i"
+                               asp-route-SearchQuery="@Model.SearchQuery" asp-route-CategoryFilter="@Model.CategoryFilter"
+                               asp-route-DifficultyFilter="@Model.DifficultyFilter" asp-route-SortBy="@Model.SortBy">@i</a>
+                        </li>
+                    }
+
+                    @if (Model.PageNumber < Model.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-page="/Recipes/Index" 
+                               asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-SearchQuery="@Model.SearchQuery"
+                               asp-route-CategoryFilter="@Model.CategoryFilter" asp-route-DifficultyFilter="@Model.DifficultyFilter"
+                               asp-route-SortBy="@Model.SortBy">Следваща</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" asp-page="/Recipes/Index" 
+                               asp-route-pageNumber="@Model.TotalPages" asp-route-SearchQuery="@Model.SearchQuery"
+                               asp-route-CategoryFilter="@Model.CategoryFilter" asp-route-DifficultyFilter="@Model.DifficultyFilter"
+                               asp-route-SortBy="@Model.SortBy">Последна</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info mt-4" role="alert">
+            <h4 class="alert-heading">Няма намерени рецепти</h4>
+            <p>Опитайте да изменитеяши критерии за търсене или 
+               <a asp-page="/Recipes/Create" class="alert-link">добавете нова рецепта</a>.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .recipe-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+    .recipe-image {
+        border-radius: 8px 8px 0 0;
+    }
+</style>

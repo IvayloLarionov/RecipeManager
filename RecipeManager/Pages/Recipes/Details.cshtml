@@ -1,0 +1,152 @@
+@page "{id:int}"
+@model RecipeManager.Pages.Recipes.DetailsModel
+
+@{
+    ViewData["Title"] = Model.Recipe.Title;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Recipe Image -->
+            <div class="mb-4">
+                <img src="@Model.Recipe.ImagePath" alt="@Model.Recipe.Title" 
+                     class="img-fluid rounded" style="width: 100%; max-height: 500px; object-fit: cover;">
+            </div>
+
+            <!-- Recipe Title and Basic Info -->
+            <h1 class="mb-3">@Model.Recipe.Title</h1>
+
+            <div class="mb-4">
+                <p class="lead text-muted">@Model.Recipe.Description</p>
+                <div>
+                    <span class="badge bg-info fs-6">@Model.Recipe.Category?.Name</span>
+                    <span class="badge bg-warning text-dark fs-6">@Model.Recipe.Difficulty</span>
+                </div>
+            </div>
+
+            <!-- Key Info -->
+            <div class="row mb-4">
+                <div class="col-sm-6 col-md-3">
+                    <div class="card text-center border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title text-muted">⏱️ Време</h5>
+                            <p class="card-text fs-5"><strong>@Model.Recipe.PreparationTime</strong> мин</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="card text-center border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title text-muted">🍽️ Порции</h5>
+                            <p class="card-text fs-5"><strong>@Model.Recipe.Servings</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="card text-center border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title text-muted">👨‍🍳 Автор</h5>
+                            <p class="card-text fs-6"><strong>@Model.Recipe.AuthorName</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="card text-center border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title text-muted">📅 Добавена</h5>
+                            <p class="card-text fs-6"><strong>@Model.Recipe.CreatedAt.ToString("dd.MM.yyyy")</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ingredients -->
+            <div class="mb-5">
+                <h2>📦 Съставки</h2>
+                <div class="card border-0 bg-light p-4">
+                    <ul class="list-unstyled">
+                        @foreach (var ingredient in Model.Recipe.Ingredients.Split(new[] { "\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            <li class="mb-2">
+                                <input type="checkbox" class="form-check-input" id="ingredient_@ingredient.GetHashCode()">
+                                <label class="form-check-label" for="ingredient_@ingredient.GetHashCode()">
+                                    @ingredient.Trim()
+                                </label>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="mb-5">
+                <h2>👨‍🍳 Инструкции</h2>
+                <div class="card border-0">
+                    <div class="card-body">
+                        @{
+                            var instructions = Model.Recipe.Instructions.Split(new[] { "\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                            for (int i = 0; i < instructions.Length; i++)
+                            {
+                                <div class="mb-3">
+                                    <div class="d-flex gap-3">
+                                        <div class="badge bg-primary rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            @(i + 1)
+                                        </div>
+                                        <p class="flex-grow-1 pt-1">@instructions[i].Trim()</p>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-header bg-light border-0">
+                    <h5 class="card-title mb-0">Опции</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-page="/Recipes/Edit" asp-route-id="@Model.Recipe.Id" 
+                           class="btn btn-warning">
+                            ✏️ Редактирай
+                        </a>
+                        <a asp-page="/Recipes/Delete" asp-route-id="@Model.Recipe.Id" 
+                           class="btn btn-danger">
+                            🗑️ Изтрий
+                        </a>
+                        <a asp-page="/Recipes/Index" class="btn btn-secondary">
+                            ← Назад към рецепти
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nutrition Info Card -->
+            <div class="card border-0 shadow-sm mt-3">
+                <div class="card-header bg-light border-0">
+                    <h5 class="card-title mb-0">ℹ️ Информация</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-6">Категория:</dt>
+                        <dd class="col-sm-6">@Model.Recipe.Category?.Name</dd>
+
+                        <dt class="col-sm-6">Трудност:</dt>
+                        <dd class="col-sm-6">@Model.Recipe.Difficulty</dd>
+
+                        <dt class="col-sm-6">Време:</dt>
+                        <dd class="col-sm-6">@Model.Recipe.PreparationTime мин</dd>
+
+                        <dt class="col-sm-6">Порции:</dt>
+                        <dd class="col-sm-6">@Model.Recipe.Servings</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

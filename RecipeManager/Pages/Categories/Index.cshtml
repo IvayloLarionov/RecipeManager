@@ -1,0 +1,62 @@
+@page
+@model RecipeManager.Pages.Categories.IndexModel
+
+@{
+    ViewData["Title"] = "Категории";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-4">📂 Категории рецепти</h1>
+            <p class="text-muted">Откройте всички категории рецепти</p>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var category in Model.Categories)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 category-card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">@category.Name</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">@category.Description</p>
+
+                        <div class="mb-3">
+                            <span class="badge bg-info fs-6">
+                                @category.Recipes.Count рецепти
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light border-0">
+                        <a href="@Url.Page("/Recipes/Index", new { CategoryFilter = category.Id })" 
+                           class="btn btn-primary btn-sm w-100">
+                            Преглед на рецепти →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Categories.Any())
+    {
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">Няма категории</h4>
+            <p>Съожаляваме, но в момента няма налични категории.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .category-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+</style>

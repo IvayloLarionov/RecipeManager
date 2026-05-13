@@ -1,0 +1,200 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Recipe Manager - Начало";
+}
+
+<!-- Hero Section -->
+<div class="bg-gradient-primary text-white py-5 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-3 fw-bold mb-3">🍳 Добре дошли в Recipe Manager</h1>
+                <p class="lead mb-4">
+                    Открийте, създавайте и делите вкусни готварски рецепти със света.
+                    Лесно управление, красив интерфейс и безкрайни възможности.
+                </p>
+                <div class="d-flex gap-3">
+                    <a asp-page="/Recipes/Index" class="btn btn-light btn-lg">
+                        📖 Разгледай рецепти
+                    </a>
+                    <a asp-page="/Recipes/Create" class="btn btn-outline-light btn-lg">
+                        ➕ Добави рецепта
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div style="font-size: 100px; opacity: 0.8;">🍽️</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="container mb-5">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center border-0 shadow-sm h-100">
+                <div class="card-body py-4">
+                    <h2 class="text-primary display-5">@Model.TotalRecipes</h2>
+                    <p class="card-text text-muted fs-5">Общо рецепти</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center border-0 shadow-sm h-100">
+                <div class="card-body py-4">
+                    <h2 class="text-success display-5">@Model.TotalCategories</h2>
+                    <p class="card-text text-muted fs-5">Категории</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center border-0 shadow-sm h-100">
+                <div class="card-body py-4">
+                    <h2 class="text-warning display-5">100%</h2>
+                    <p class="card-text text-muted fs-5">Безплатно</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="bg-light py-5 mb-5">
+    <div class="container">
+        <h2 class="text-center mb-5">✨ Защо да изберете Recipe Manager?</h2>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h4 class="mb-3">📝 Лесно добавяне</h4>
+                        <p class="card-text text-muted">
+                            Просто попълнете формата и добавете вашата рецепта за мнозина намаления.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h4 class="mb-3">🔍 Удобно търсене</h4>
+                        <p class="card-text text-muted">
+                            Търсете по име, съставка или автор. Намерете точно това което търсите.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h4 class="mb-3">📂 Организирани категории</h4>
+                        <p class="card-text text-muted">
+                            Всички рецепти са разделени в удобни категории за лесен преглед.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h4 class="mb-3">📸 Качване на снимки</h4>
+                        <p class="card-text text-muted">
+                            Добавете красиви снимки на вашите ястия и покажете вашата кулинарна умение.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h4 class="mb-3">💾 Облачно съхранение</h4>
+                        <p class="card-text text-muted">
+                            Всички ваши рецепти се запазват безопасно в базата данни.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h4 class="mb-3">⭐ Отлично съобщество</h4>
+                        <p class="card-text text-muted">
+                            Делете вашите рецепти и открийте нови идеи от други готвачи.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Latest Recipes Section -->
+@if (Model.LatestRecipes.Any())
+{
+    <div class="container mb-5">
+        <h2 class="text-center mb-5">🌟 Най-новите рецепти</h2>
+        <div class="row">
+            @foreach (var recipe in Model.LatestRecipes)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0 recipe-card">
+                        <img src="@recipe.ImagePath" class="card-img-top recipe-image" 
+                             alt="@recipe.Title" style="height: 250px; object-fit: cover;">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@recipe.Title</h5>
+                            <p class="card-text text-muted">@recipe.Description</p>
+
+                            <div class="mb-3">
+                                <span class="badge bg-info">@recipe.Category?.Name</span>
+                                <span class="badge bg-warning text-dark">@recipe.Difficulty</span>
+                            </div>
+
+                            <small class="d-block text-muted">⏱️ @recipe.PreparationTime мин | 👨‍🍳 @recipe.AuthorName</small>
+                        </div>
+
+                        <div class="card-footer bg-light border-0">
+                            <a asp-page="/Recipes/Details" asp-route-id="@recipe.Id" 
+                               class="btn btn-primary btn-sm w-100">
+                                Детайли →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <a asp-page="/Recipes/Index" class="btn btn-primary btn-lg">
+                Преглед на всички рецепти →
+            </a>
+        </div>
+    </div>
+}
+
+<!-- Call to Action Section -->
+<div class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="mb-3">Готови ли сте да създадете вашата рецепта?</h2>
+        <p class="lead mb-4">Присъединете се към хиляди готвачи и начинаете да делите вашите любими рецепти</p>
+        <a asp-page="/Recipes/Create" class="btn btn-light btn-lg">
+            ➕ Добави вашата първа рецепта
+        </a>
+    </div>
+</div>
+
+<style>
+    .recipe-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+    .recipe-image {
+        border-radius: 8px 8px 0 0;
+    }
+</style>

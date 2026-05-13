@@ -1,0 +1,52 @@
+@page "{id:int}"
+@model RecipeManager.Pages.Recipes.DeleteModel
+
+@{
+    ViewData["Title"] = "Изтрий рецепта";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="card-title mb-0">⚠️ Потвърждение за изтриване</h5>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title mb-3">@Model.Recipe.Title</h5>
+
+                    <div class="mb-4">
+                        <img src="@Model.Recipe.ImagePath" alt="@Model.Recipe.Title" 
+                             class="img-fluid rounded" style="max-width: 100%; max-height: 250px; object-fit: cover;">
+                    </div>
+
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Внимание!</strong> Ако продължите, тази рецепта ще бъде <strong>окончателно изтрита</strong> от базата данни.
+                        Това действие <strong>НЕ МОЖЕ да бъде отменено</strong>.
+                    </div>
+
+                    <p class="text-muted mb-0">
+                        <small>
+                            <strong>Категория:</strong> @Model.Recipe.Category?.Name<br>
+                            <strong>Автор:</strong> @Model.Recipe.AuthorName<br>
+                            <strong>Добавена:</strong> @Model.Recipe.CreatedAt.ToString("dd.MM.yyyy")
+                        </small>
+                    </p>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="d-grid gap-2">
+                        <form method="post">
+                            <button type="submit" class="btn btn-danger btn-lg w-100">
+                                🗑️ Да, изтрий рецептата
+                            </button>
+                        </form>
+                    </div>
+                    <a asp-page="/Recipes/Details" asp-route-id="@Model.Recipe.Id" 
+                       class="btn btn-secondary w-100 mt-2">
+                        ← Отмени
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
